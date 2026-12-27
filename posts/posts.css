@@ -53,3 +53,54 @@
 @media (prefers-reduced-motion: reduce) { .p-card { transition: none; } }
 /* keep photos at their real shape (the width/height attributes are only for layout reservation) */
 .p-card img, .post figure img { height: auto; }
+
+/* flight map (posts/my-flight-map.html) */
+.post .fm { position: relative; margin: 40px -24px 0; background: var(--bg-2); border-block: 1px solid var(--line-2); }
+.fm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.fm-legend { display: flex; gap: 18px; margin: 0; font-size: 14px; color: var(--muted); }
+.fm-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.fm-legend i { width: 12px; height: 12px; border-radius: 4px; background: var(--fm-land); border: 1px solid var(--line-2); }
+.fm-legend i.on { background: var(--a1); border-color: transparent; }
+.fm-views { display: inline-flex; padding: 3px; border-radius: 12px; border: 1px solid var(--line-2); }
+.fm-views button { padding: 8px 14px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.fm-views button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.fm-views button:focus-visible { outline: 2px solid var(--a1); outline-offset: 2px; }
+:root { --fm-land: #3a3a3e; --fm-dot: #fff; }
+:root[data-theme="light"] { --fm-land: #d3ccc1; --fm-dot: #161616; }
+.fm-stage { min-height: 180px; }
+.fm-svg { display: block; width: 100%; height: auto; stroke: none; }
+.fm-land { fill: var(--fm-land); stroke: var(--bg-2); stroke-width: .6; }
+.fm-land:hover { fill: color-mix(in srgb, var(--fm-land) 75%, var(--text)); }
+.fm-land.is-visited { fill: var(--a1); }
+.fm-land.is-visited:hover { fill: color-mix(in srgb, var(--a1) 80%, var(--text)); }
+.fm-routes path { fill: none; stroke: var(--fm-dot); stroke-opacity: .5; stroke-linecap: round; pointer-events: none; stroke-dasharray: 1; animation: fmDraw 1.4s var(--ease) both; }
+@keyframes fmDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.fm-hit { fill: transparent; stroke: none; }
+.fm-dot { fill: var(--fm-dot); stroke: var(--bg-2); stroke-width: 1; }
+.fm-dot.is-stop { fill: var(--bg-2); stroke: var(--fm-dot); stroke-width: 1.6; }
+.fm-pin text { font: 600 12.5px var(--sans); fill: var(--text); stroke: var(--bg-2); stroke-width: 3.5px; paint-order: stroke; pointer-events: none; }
+.fm-plane { fill: var(--fm-dot); stroke: var(--bg-2); stroke-width: 1; pointer-events: none; }
+.fm-tip { position: absolute; z-index: 3; translate: -50% calc(-100% - 14px); pointer-events: none; padding: 8px 12px; border-radius: 10px; white-space: nowrap;
+  background: var(--bg); border: 1px solid var(--line-2); box-shadow: var(--shadow); font-size: 13px; line-height: 1.35; }
+.fm-tip b { display: block; } .fm-tip span { color: var(--muted); }
+.fm-fail { margin: 0; padding: 60px 24px; text-align: center; color: var(--muted); }
+.fm-places { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--line-2); }
+.fm-places li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 17px; }
+.fm-places b { color: var(--text); }
+.fm-planes li { grid-template-columns: 1fr auto; align-items: center; }
+.fm-stars { color: var(--a1); letter-spacing: 3px; white-space: nowrap; }
+.fm-stars i { color: var(--line-2); font-style: normal; }
+@media (min-width: 820px) { .post .fm { margin-inline: -120px; border: 1px solid var(--line-2); border-radius: 18px; } }
+@media (min-width: 820px) and (max-width: 1020px) { .post .fm { margin-inline: -24px; } }
+@media (prefers-reduced-motion: reduce) { .fm-routes path { animation: none; } }
+
+/* How-to steps and copyable prompt */
+.fm-steps { margin: 0 0 22px; padding-left: 24px; }
+.fm-steps li { margin-bottom: 10px; }
+.fm-steps li::marker { color: var(--a1); font-weight: 600; }
+.p-body .fm-steps a, .p-body .fm-prompt ~ p a { color: var(--a1); text-decoration: underline; text-underline-offset: 3px; }
+.fm-prompt { margin: 0 0 24px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg-2); overflow: hidden; }
+.fm-prompt-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line-2); font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.fm-prompt button { padding: 8px 14px; border-radius: 9px; background: var(--text); color: var(--bg); font: 600 14px var(--sans); letter-spacing: 0; text-transform: none; }
+.fm-prompt button:focus-visible, .fm-prompt pre:focus-visible { outline: 2px solid var(--a1); outline-offset: -2px; }
+.fm-prompt pre { margin: 0; padding: 18px; max-height: 420px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 14px/1.65 var(--mono); color: var(--text); }

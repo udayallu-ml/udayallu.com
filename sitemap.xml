@@ -26,4 +26,10 @@
     <image:image><image:loc>https://udayallu.com/stories/r15-v3/lake.webp</image:loc></image:image>
     <image:image><image:loc>https://udayallu.com/stories/r15-v3/coast.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://udayallu.com/posts/my-flight-map.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://udayallu.com/stories/flights/routes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://udayallu.com/stories/flights/world.jpg</image:loc></image:image>
+  </url>
 </urlset>

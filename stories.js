@@ -8,6 +8,21 @@
 // 3. Bump the ?v= number on stories.js in index.html so browsers load the new list.
 window.STORIES = [
   {
+    id: "flights",
+    title: "102 flights and counting",
+    subtitle: "An aircraft enthusiast's map",
+    date: "7 countries",
+    place: "22 cities",
+    text: "I love exploring new places, and I love the aircraft that take me there. I went through my old tickets and boarding passes and turned them into a map: orange for the countries I've visited, grey for everywhere still to go.",
+    post: "posts/my-flight-map.html",
+    photos: [
+      { src: "stories/flights/routes.jpg", thumb: "stories/flights/routes-thumb.jpg", w: 1800, h: 1200,
+        alt: "Map of Uday Allu's flight routes across India, the Gulf and Southeast Asia, most of them meeting in Vizag", caption: "Almost every route leads back to Vizag" },
+      { src: "stories/flights/world.jpg", thumb: "stories/flights/world-thumb.jpg", w: 1800, h: 1200,
+        alt: "World map with the 7 countries Uday Allu has visited in orange and the rest in grey", caption: "Orange is visited, grey is still to go" }
+    ]
+  },
+  {
     id: "r15-v3",
     title: "My first bike",
     subtitle: "Yamaha R15 V3",
