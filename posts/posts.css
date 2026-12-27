@@ -83,6 +83,12 @@
 .fm-tip { position: absolute; z-index: 3; translate: -50% calc(-100% - 14px); pointer-events: none; padding: 8px 12px; border-radius: 10px; white-space: nowrap;
   background: var(--bg); border: 1px solid var(--line-2); box-shadow: var(--shadow); font-size: 13px; line-height: 1.35; }
 .fm-tip b { display: block; } .fm-tip span { color: var(--muted); }
+.fm-legend[hidden] { display: none; }
+.fm-views { margin-left: auto; }
+.fm-air { list-style: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.fm-air li { margin: 0; height: 128px; padding: 22px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line-2); border-radius: 14px; }
+.post figure.fm .fm-air img { width: 100%; max-width: 170px; height: 84px; object-fit: contain; border: 0; border-radius: 0; background: none; box-shadow: none; }
+@media (max-width: 560px) { .fm-views { margin-left: 0; } .fm-air { padding: 16px; gap: 10px; } .fm-air li { height: 92px; padding: 12px; } .post figure.fm .fm-air img { height: 64px; } }
 .fm-fail { margin: 0; padding: 60px 24px; text-align: center; color: var(--muted); }
 .fm-places { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--line-2); }
 .fm-places li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 17px; }

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Archivo+Black&family=Yellowtail&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261116a">
-  <link rel="stylesheet" href="posts.css?v=20261228a">
+  <link rel="stylesheet" href="posts.css?v=20261228b">
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BlogPosting","headline":"102 flights and counting: a map of everywhere I've been",
  "image":["https://udayallu.com/stories/flights/routes.jpg","https://udayallu.com/stories/flights/world.jpg"],
@@ -53,9 +53,10 @@
       <figure class="fm" id="flightMap">
         <div class="fm-bar">
           <p class="fm-legend"><span><i class="on"></i>Visited</span><span><i></i>Not visited yet</span></p>
-          <div class="fm-views" role="group" aria-label="Map view">
+          <div class="fm-views" role="group" aria-label="Choose a view">
             <button type="button" data-view="world" aria-pressed="true">World</button>
             <button type="button" data-view="routes" aria-pressed="false">My routes</button>
+            <button type="button" data-view="airlines" aria-pressed="false">Airlines</button>
           </div>
         </div>
         <div class="fm-stage"></div>
@@ -144,7 +145,7 @@ When you finish, tell me the total number of flights, which rows you are unsure 
   </main>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script src="flight-map.js?v=20261227c"></script>
+  <script src="flight-map.js?v=20261228b"></script>
   <script src="posts.js?v=20261228a"></script>
 </body>
 </html>

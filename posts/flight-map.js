@@ -2,6 +2,7 @@
 //
 // To add a trip: add the city to CITIES (if new), then add or bump its route in ROUTES.
 // To mark a new country as visited: add its ISO number to VISITED.
+// Airlines tab: add the logo to ../stories/flights/airlines/ and a line to AIRLINES.
 // Only totals live here on purpose: no dates or flight numbers, because this file is public.
 (() => {
   const VISITED = { 356: 'India', 462: 'Maldives', 764: 'Thailand', 360: 'Indonesia', 512: 'Oman', 458: 'Malaysia', 784: 'United Arab Emirates' };
@@ -28,6 +29,12 @@
     ['Kolkata', 'Vizag', 1], ['Hyderabad', 'Tirupati', 1], ['Goa', 'Hyderabad', 1], ['Goa', 'Mumbai', 1],
     ['Mumbai', 'Muscat', 1], ['Dubai', 'Hyderabad', 1], ['Abu Dhabi', 'Hyderabad', 1], ['Bengaluru', 'Dubai', 1],
     ['Abu Dhabi', 'Navi Mumbai', 1], ['Hyderabad', 'Navi Mumbai', 1]
+  ];
+
+  // [airline, logo file], most flown first
+  const AIRLINES = [
+    ['IndiGo', 'indigo'], ['Air India Express', 'air-india-express'], ['Vistara', 'vistara'], ['AirAsia India', 'airasia-india'],
+    ['Air India', 'air-india'], ['Scoot', 'scoot'], ['Akasa Air', 'akasa-air'], ['Emirates', 'emirates'], ['Etihad', 'etihad']
   ];
 
   // The little plane loops through real routes from the list above.
@@ -127,17 +134,24 @@
     tip.style.left = Math.min(r.width - half, Math.max(half, e.clientX - r.left)) + 'px';
     tip.style.top = (e.clientY - r.top) + 'px';
   };
+  const legend = box.querySelector('.fm-legend');
+  const airlineLogos = () => '<ul class="fm-air">' + AIRLINES.map(([name, file]) =>
+    `<li><img src="../stories/flights/airlines/${file}.svg" alt="${name}"></li>`).join('') + '</ul>';
   const render = () => {
     const w = stage.clientWidth;
     if (!w) return;
     lastW = w; tip.hidden = true;
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+    legend.hidden = view === 'airlines';
+    if (view === 'airlines') { stage.innerHTML = airlineLogos(); return; }
+    if (!window.d3 || !window.topojson) { stage.innerHTML = '<p class="fm-fail">The map couldn\'t load. The full list of places is below.</p>'; return; }
     const ratio = view === 'world' ? .5 : (w < 600 ? .92 : .66);
-    return draw(stage, { view, width: w, height: Math.round(w * ratio), onTip })
-      .catch(() => { stage.innerHTML = '<p class="fm-fail">The map couldn\'t load. The full list of places is below.</p>'; });
+    const target = document.createElement('div'), asked = view; // a slow map must not replace a tab opened after it
+    return draw(target, { view, width: w, height: Math.round(w * ratio), onTip })
+      .then(() => { if (view === asked && lastW === w) stage.replaceChildren(...target.childNodes); })
+      .catch(() => { if (view === asked) stage.innerHTML = '<p class="fm-fail">The map couldn\'t load. The full list of places is below.</p>'; });
   };
   btns.forEach(b => b.addEventListener('click', () => { view = b.dataset.view; render(); }));
   addEventListener('resize', () => { if (Math.abs(stage.clientWidth - lastW) > 4) render(); });
-  if (window.d3 && window.topojson) render();
-  else stage.innerHTML = '<p class="fm-fail">The map couldn\'t load. The full list of places is below.</p>';
+  render();
 })();
