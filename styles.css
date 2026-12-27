@@ -754,6 +754,9 @@ body { padding-bottom: 96px; }
 .ub-steps i:nth-child(3), .ub-steps i:nth-child(7) { width: 70%; }
 .ub-steps i:nth-child(4), .ub-steps i:nth-child(6) { width: 86%; }
 .ub-steps i:nth-child(5) { width: 100%; }
+.ub-steps canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; } /* moving dots, see hero-dots.js */
+.dots-live .ub-steps canvas { display: block; }
+.dots-live .ub-steps i { background: linear-gradient(90deg, transparent, rgba(255,255,255,.05) 20%, rgba(255,255,255,.05) 80%, transparent); }
 .ub-mono { position: absolute; right: 9%; top: 50%; transform: translateY(-52%);
   font: 400 clamp(9rem, 26vw, 24rem)/.8 'Archivo Black', 'Arial Black', Impact, sans-serif; letter-spacing: -.04em;
   color: var(--ub-mono); pointer-events: none; user-select: none; }
