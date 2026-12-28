@@ -85,15 +85,18 @@
 .fm-tip b { display: block; } .fm-tip span { color: var(--muted); }
 .fm-legend[hidden] { display: none; }
 .fm-views { margin-left: auto; }
-.fm-air { list-style: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.fm-air li { margin: 0; height: 128px; padding: 22px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line-2); border-radius: 14px; }
+.fm-air { list-style: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.fm-air li { margin: 0; height: 128px; padding: 16px; display: grid; place-items: center; overflow: hidden; background: #fff; border: 1px solid var(--line-2); border-radius: 14px; }
 .post figure.fm .fm-air img { width: 100%; max-width: 170px; height: 84px; object-fit: contain; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.post figure.fm .fm-air img[src$="air-costa.jpg"] { filter: brightness(1.25); } /* turns its grey background white */
+@media (max-width: 1020px) { .fm-air { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .fm-views { margin-left: 0; } .fm-air { padding: 16px; gap: 10px; } .fm-air li { height: 92px; padding: 12px; } .post figure.fm .fm-air img { height: 64px; } }
 .fm-fail { margin: 0; padding: 60px 24px; text-align: center; color: var(--muted); }
 .fm-places { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--line-2); }
 .fm-places li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 17px; }
 .fm-places b { color: var(--text); }
 .fm-planes li { grid-template-columns: 1fr auto; align-items: center; }
+.fm-planes small { display: inline-block; margin-left: 8px; padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 999px; font: 500 12px/1.5 var(--sans); color: var(--muted); vertical-align: 1px; }
 .fm-stars { color: var(--a1); letter-spacing: 3px; white-space: nowrap; }
 .fm-stars i { color: var(--line-2); font-style: normal; }
 @media (min-width: 820px) { .post .fm { margin-inline: -120px; border: 1px solid var(--line-2); border-radius: 18px; } }

@@ -31,10 +31,11 @@
     ['Abu Dhabi', 'Navi Mumbai', 1], ['Hyderabad', 'Navi Mumbai', 1]
   ];
 
-  // [airline, logo file], most flown first
+  // [airline, logo file (.svg unless it says otherwise)], most flown first
   const AIRLINES = [
     ['IndiGo', 'indigo'], ['Air India Express', 'air-india-express'], ['Vistara', 'vistara'], ['AirAsia India', 'airasia-india'],
-    ['Air India', 'air-india'], ['Scoot', 'scoot'], ['Akasa Air', 'akasa-air'], ['Emirates', 'emirates'], ['Etihad', 'etihad']
+    ['Air India', 'air-india'], ['Scoot', 'scoot'], ['Akasa Air', 'akasa-air'], ['Emirates', 'emirates'], ['Etihad', 'etihad'],
+    ['Air Costa', 'air-costa.jpg']
   ];
 
   // The little plane loops through real routes from the list above.
@@ -136,7 +137,7 @@
   };
   const legend = box.querySelector('.fm-legend');
   const airlineLogos = () => '<ul class="fm-air">' + AIRLINES.map(([name, file]) =>
-    `<li><img src="../stories/flights/airlines/${file}.svg" alt="${name}"></li>`).join('') + '</ul>';
+    `<li><img src="../stories/flights/airlines/${file.includes('.') ? file : file + '.svg'}" alt="${name}"></li>`).join('') + '</ul>';
   const render = () => {
     const w = stage.clientWidth;
     if (!w) return;
