@@ -9,7 +9,7 @@
 window.STORIES = [
   {
     id: "flights",
-    title: "102 flights and counting",
+    title: "103 flights and counting",
     subtitle: "An aircraft enthusiast's map",
     date: "7 countries",
     place: "22 cities",

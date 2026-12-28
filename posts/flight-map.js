@@ -20,7 +20,7 @@
 
   // [city, city, flights between them in either direction]
   const ROUTES = [
-    ['Bengaluru', 'Vizag', 33], ['Hyderabad', 'Vizag', 11], ['Mumbai', 'Vizag', 5], ['Tirupati', 'Vizag', 4],
+    ['Bengaluru', 'Vizag', 34], ['Hyderabad', 'Vizag', 11], ['Mumbai', 'Vizag', 5], ['Tirupati', 'Vizag', 4],
     ['Abu Dhabi', 'Mumbai', 4], ['Abu Dhabi', 'Vizag', 4], ['Goa', 'Vizag', 3], ['Delhi', 'Vizag', 5],
     ['Port Blair', 'Vizag', 2], ['Singapore', 'Vizag', 2], ['Bali', 'Singapore', 2], ['Abu Dhabi', 'Bengaluru', 2], ['Dehradun', 'Delhi', 1],
     ['Bengaluru', 'Delhi', 2], ['Bhubaneswar', 'Delhi', 1], ['Delhi', 'Hyderabad', 1], ['Delhi', 'Udaipur', 1], ['Delhi', 'Port Blair', 1],
